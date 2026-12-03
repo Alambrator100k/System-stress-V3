@@ -1,433 +1,264 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة الموارد - العرض التوضيحي</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            color: #fff;
-            min-height: 100vh;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-        }
-        
-        .warning {
-            background: rgba(255, 0, 0, 0.2);
-            border: 2px solid #ff4757;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            max-width: 800px;
-            width: 100%;
-            animation: pulse 2s infinite;
-            font-size: 0.9rem;
-        }
-        
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
-        }
-        
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: #ffd700;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-        }
-        
-        .container {
-            background: rgba(0, 0, 0, 0.7);
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
-            max-width: 800px;
-            width: 100%;
-        }
-        
-        .status {
-            display: flex;
-            justify-content: space-around;
-            margin: 20px 0;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        
-        .status-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 15px;
-            border-radius: 10px;
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        .progress {
-            height: 25px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            margin: 15px 0;
-            overflow: hidden;
-        }
-        
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #ff4757, #ff6b81);
-            width: 0%;
-            transition: width 0.5s;
-        }
-        
-        .countdown {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin: 20px 0;
-            color: #ff4757;
-        }
-        
-        .message {
-            margin: 20px 0;
-            padding: 15px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            border-left: 5px solid #ffd700;
-        }
-        
-        .buttons-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-        
-        button {
-            background: linear-gradient(135deg, #ff4757, #ff6b81);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 50px;
-            font-size: 1rem;
-            cursor: pointer;
-            margin: 10px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
-            flex: 1;
-            min-width: 150px;
-        }
-        
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.6);
-        }
-        
-        .hidden {
-            display: none;
-        }
-        
-        .effects {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-        }
-        
-        /* تحسينات للشاشات الصغيرة */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 1.8rem;
-            }
-            
-            .countdown {
-                font-size: 2rem;
-            }
-            
-            .container {
-                padding: 15px;
-            }
-            
-            .status-item {
-                min-width: 100%;
-            }
-            
-            .warning {
-                font-size: 0.8rem;
-                padding: 10px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 1.5rem;
-            }
-            
-            .countdown {
-                font-size: 1.8rem;
-            }
-            
-            button {
-                padding: 10px 20px;
-                font-size: 0.9rem;
-                min-width: 120px;
-            }
-            
-            .message {
-                padding: 10px;
-                font-size: 0.9rem;
-            }
-            
-            .status-item {
-                padding: 10px;
-            }
-            
-            .progress {
-                height: 20px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="مختبر تعليمي لفهم ضغط الأنظمة وهجمات الإغراق وطرق الحماية، كله محاكاة ببيانات وهمية.">
+<title>System Stress Lab - مختبر ضغط الأنظمة</title>
+<style>
+:root{--bg:#0d0e11;--panel:#16181d;--line:#262a32;--amber:#ffb020;--red:#ff5a4d;--green:#4ade80;--steel:#8b93a1;--txt:#eceef2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:#3a3f4a var(--bg)}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.7;overflow-x:hidden}
+.grid-bg{position:fixed;inset:-60px;pointer-events:none;z-index:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;opacity:.35;animation:gridmove 12s linear infinite;will-change:transform}
+@keyframes gridmove{to{transform:translate(60px,60px)}}
+body.nofx *,body.nofx *::before{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.paused *{animation-play-state:paused!important}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:16px}
+.edu{border:1px solid var(--amber);background:rgba(255,176,32,.08);border-radius:10px;padding:10px 14px;font-size:.88rem;display:flex;gap:10px;align-items:center}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
+h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.2}
+h1 span{color:var(--amber)}
+.sub{color:var(--steel);max-width:560px;margin-top:6px}
+.btn{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--amber)}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.btn.on{border-color:var(--amber);background:rgba(255,176,32,.14);color:var(--amber)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font-size:1.15rem;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+h2 svg{color:var(--amber)}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g{text-align:center}
+.g svg{width:100%;max-width:230px}
+.needle{transform-origin:100px 100px;transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform:rotate(-90deg)}
+.g .v{font-size:1.5rem;font-weight:700;margin-top:-6px}
+.g .l{color:var(--steel);font-size:.85rem}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.scen{display:flex;flex-wrap:wrap;gap:8px}
+.def{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.status{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;margin:10px 0}
+.led{width:14px;height:14px;border-radius:50%;background:var(--green);animation:led 1.4s ease-in-out infinite}
+.led.warn{background:var(--amber)}.led.bad{background:var(--red);animation-duration:.5s}
+@keyframes led{50%{opacity:.35}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{background:#101216;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.stat b{display:block;font-size:1.2rem}.stat small{color:var(--steel)}
+.chart{background:#101216;border:1px solid var(--line);border-radius:10px;height:120px;width:100%}
+.rack{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.srv{background:#101216;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.8rem;text-align:center;opacity:.35;transition:opacity .4s}
+.srv.up{opacity:1}
+.bar{height:8px;background:#242831;border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:100%;background:var(--amber);transform-origin:right;transform:scaleX(.1);transition:transform .4s}
+.flow{height:26px;position:relative;overflow:hidden;margin-top:10px;border-radius:8px;background:#101216;border:1px solid var(--line)}
+.pk{position:absolute;top:10px;width:8px;height:6px;border-radius:2px;background:var(--green);right:-10px;animation:pk 2.2s linear infinite;will-change:transform}
+.pk.m{background:var(--red)}
+@keyframes pk{to{transform:translateX(-120vw)}}
+#log{background:#0a0b0d;border:1px solid var(--line);border-radius:10px;height:150px;overflow:auto;padding:8px 12px;font-family:Consolas,monospace;font-size:.8rem;direction:rtl;text-align:right}
+#log p{color:var(--steel)}#log p.w{color:var(--amber)}#log p.b{color:var(--red)}#log p.g{color:var(--green)}
+.calc label{display:flex;justify-content:space-between;color:var(--steel);font-size:.9rem}
+input[type=range]{width:100%;accent-color:var(--amber);margin:8px 0}
+.res{font-weight:700;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#101216;border:1px solid var(--line);border-radius:12px;padding:14px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--amber)}
+.card h3{font-size:1rem;color:var(--amber);margin-bottom:4px}
+.card p{font-size:.9rem;color:#c3c8d1}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+footer{text-align:center;color:var(--steel);font-size:.82rem;padding:20px 0}
+footer a{color:var(--amber)}
+@media(max-width:800px){.gauges,.cards{grid-template-columns:1fr}.two{grid-template-columns:1fr}.rack{grid-template-columns:repeat(2,1fr)}}
+
+.real{border-color:#ff5a4d}
+.real h2 svg{color:var(--red)}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.lv .btn.on{border-color:var(--red);color:var(--red);background:rgba(255,90,77,.12)}
+.rbtn{background:var(--red);color:#1a0b09;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s}
+.rbtn:hover:not(:disabled){transform:translateY(-2px)}
+.rbtn:disabled{opacity:.35;cursor:not-allowed}
+.rbtn.stop{background:#eceef2}
+.meter{margin:10px 0}.meter div.t{display:flex;justify-content:space-between;font-size:.88rem;color:var(--steel)}
+.meter .bar i{background:var(--red);transform:scaleX(0)}
+.rstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+dialog{background:var(--panel);color:var(--txt);border:1px solid var(--red);border-radius:14px;padding:20px;max-width:440px;width:92%;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{color:var(--red);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+dialog p{margin-bottom:8px;font-size:.92rem}
+dialog .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#stopbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--red);border-radius:50px;padding:8px 10px 8px 18px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#stopbar.show{display:flex}
+@media(max-width:800px){.rstats{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
-    <div class="effects" id="effects"></div>
-    
-    <div class="warning">
-        ⚠️ تحذير: هذه صفحة توضيحية تعليمية فقط. لا تستخدم هذا الكود لأي غرض ضار.
-    </div>
-    
-    <h1>نظام إدارة الموارد - العرض التوضيحي</h1>
-    
-    <div class="container">
-        <div class="message">
-            <p>هذا العرض التوضيحي يوضح كيفية استخدام موارد النظام بشكل مكثف.</p>
-        </div>
-        
-        <div class="status">
-            <div class="status-item">
-                <h3>استخدام المعالج</h3>
-                <div class="progress">
-                    <div class="progress-bar" id="cpuUsage"></div>
-                </div>
-                <span id="cpuPercent">0%</span>
-            </div>
-            
-            <div class="status-item">
-                <h3>استخدام الذاكرة</h3>
-                <div class="progress">
-                    <div class="progress-bar" id="memUsage"></div>
-                </div>
-                <span id="memPercent">0%</span>
-            </div>
-        </div>
-        
-        <div class="countdown" id="countdown">01:00</div>
-        
-        <div class="buttons-container">
-            <button id="startBtn">بدء العرض التوضيحي</button>
-            <button id="stopBtn" class="hidden">إيقاف العرض</button>
-        </div>
-    </div>
+<div class="grid-bg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5zM4 19.5A2.5 2.5 0 006.5 22H20v-5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
+</defs></svg>
+<div class="wrap">
+<div class="edu"><svg class="i"><use href="#i-alert"/></svg><span>قسم المحاكاة والتعلم كله وهمي. اختبار التحمل الحقيقي منفصل، بيشتغل بس لما تضغط ابدأ وتأكد التحذير، على جهازك أنت فقط وبدون أي اتصال بشبكة.</span></div>
+<header>
+<div><h1>System <span>Stress</span> Lab</h1><p class="sub">مختبر بتشوف فيه إزاي السيرفر بيتأثر لما الطلبات تزيد فجأة، سواء زحمة حقيقية ولا هجوم إغراق، وإيه اللي بيحميه.</p></div>
+<div style="display:flex;gap:8px"><button class="btn" id="fxb" aria-pressed="false"><svg class="i"><use href="#i-pause"/></svg><span>إيقاف التأثيرات</span></button></div>
+</header>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const cpuUsageBar = document.getElementById('cpuUsage');
-            const memUsageBar = document.getElementById('memUsage');
-            const cpuPercent = document.getElementById('cpuPercent');
-            const memPercent = document.getElementById('memPercent');
-            const countdown = document.getElementById('countdown');
-            const startBtn = document.getElementById('startBtn');
-            const stopBtn = document.getElementById('stopBtn');
-            const effects = document.getElementById('effects');
-            
-            let timeLeft = 60;
-            let workers = [];
-            let memoryHog = [];
-            let isRunning = false;
-            let timerInterval;
-            
-            // تأثيرات بصرية
-            function createEffects() {
-                setInterval(() => {
-                    const effect = document.createElement('div');
-                    effect.style.position = 'absolute';
-                    effect.style.width = Math.random() * 100 + 'px';
-                    effect.style.height = Math.random() * 100 + 'px';
-                    effect.style.background = `radial-gradient(circle, 
-                        hsla(${Math.random() * 360}, 100%, 50%, 0.7), 
-                        hsla(${Math.random() * 360}, 100%, 50%, 0))`;
-                    effect.style.borderRadius = '50%';
-                    effect.style.top = Math.random() * 100 + '%';
-                    effect.style.left = Math.random() * 100 + '%';
-                    effect.style.pointerEvents = 'none';
-                    effect.style.animation = `moveEffect ${Math.random() * 10 + 5}s linear`;
-                    
-                    effects.appendChild(effect);
-                    
-                    setTimeout(() => {
-                        effects.removeChild(effect);
-                    }, 15000);
-                }, 500);
-            }
-            
-            // إجهاد المعالج
-            function stressCPU() {
-                const numCores = navigator.hardwareConcurrency || 4;
-                
-                for (let i = 0; i < numCores * 2; i++) {
-                    const workerCode = `
-                        let running = true;
-                        self.onmessage = function(e) {
-                            if (e.data === 'stop') {
-                                running = false;
-                            }
-                        };
-                        
-                        function work() {
-                            if (!running) return;
-                            let sum = 0;
-                            for (let i = 0; i < 1000000000; i++) {
-                                sum += Math.sqrt(Math.random() * Math.random());
-                            }
-                            self.postMessage('tick');
-                            setTimeout(work, 0);
-                        }
-                        
-                        work();
-                    `;
-                    
-                    const blob = new Blob([workerCode], {type: 'text/javascript'});
-                    const worker = new Worker(URL.createObjectURL(blob));
-                    
-                    worker.onmessage = function(e) {
-                        if (e.data === 'tick') {
-                            updateCPUUsage();
-                        }
-                    };
-                    
-                    worker.postMessage('start');
-                    workers.push(worker);
-                }
-            }
-            
-            // إجهاد الذاكرة
-            function stressMemory() {
-                setInterval(() => {
-                    try {
-                        const blockSize = 100000000;
-                        for (let i = 0; i < 5; i++) {
-                            memoryHog.push(new Array(blockSize).fill(Math.random()));
-                        }
-                        updateMemUsage();
-                    } catch (e) {
-                        console.error('تعذر تخصيص المزيد من الذاكرة:', e);
-                    }
-                }, 1000);
-            }
-            
-            // تحديث واجهة استخدام المعالج
-            function updateCPUUsage() {
-                const usage = Math.min(100, parseInt(cpuPercent.textContent) + 1);
-                cpuPercent.textContent = `${usage}%`;
-                cpuUsageBar.style.width = `${usage}%`;
-            }
-            
-            // تحديث واجهة استخدام الذاكرة
-            function updateMemUsage() {
-                const usage = Math.min(100, parseInt(memPercent.textContent) + 2);
-                memPercent.textContent = `${usage}%`;
-                memUsageBar.style.width = `${usage}%`;
-            }
-            
-            // بدء العد التنازلي
-            function startCountdown() {
-                timerInterval = setInterval(() => {
-                    timeLeft--;
-                    
-                    const minutes = Math.floor(timeLeft / 60);
-                    const seconds = timeLeft % 60;
-                    countdown.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-                    
-                    if (timeLeft <= 0) {
-                        stopTest();
-                    }
-                }, 1000);
-            }
-            
-            // بدء الاختبار
-            function startTest() {
-                if (isRunning) return;
-                
-                isRunning = true;
-                startBtn.classList.add('hidden');
-                stopBtn.classList.remove('hidden');
-                
-                stressCPU();
-                stressMemory();
-                startCountdown();
-                createEffects();
-            }
-            
-            // إيقاف الاختبار
-            function stopTest() {
-                if (!isRunning) return;
-                
-                isRunning = false;
-                clearInterval(timerInterval);
-                
-                workers.forEach(worker => {
-                    worker.postMessage('stop');
-                    worker.terminate();
-                });
-                
-                workers = [];
-                memoryHog = [];
-                
-                startBtn.classList.remove('hidden');
-                stopBtn.classList.add('hidden');
-                
-                cpuPercent.textContent = '0%';
-                memPercent.textContent = '0%';
-                cpuUsageBar.style.width = '0%';
-                memUsageBar.style.width = '0%';
-                
-                timeLeft = 60;
-                countdown.textContent = '01:00';
-                
-                effects.innerHTML = '';
-            }
-            
-            // إضافة أنماط الحركة للعناصر
-            const style = document.createElement('style');
-            style.textContent = `
-                @keyframes moveEffect {
-                    0% {
-                        transform: translate(0, 0) scale(1);
-                        opacity: 1;
-                    }
-                    100% {
-                        transform: translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px) scale(0);
-                        opacity: 0;
-                    }
-                }
-            `;
-            document.head.appendChild(style);
-            
-            startBtn.addEventListener('click', startTest);
-            stopBtn.addEventListener('click', stopTest);
-        });
-    </script>
-<!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>
+<section class="panel reveal"><h2><svg class="i"><use href="#i-cpu"/></svg>محاكاة آمنة: عدادات سيرفر وهمي</h2>
+<div class="gauges" id="gauges"></div></section>
+
+
+<section class="panel real reveal" id="real"><h2><svg class="i"><use href="#i-alert"/></svg>اختبار تحمل جهازك (حقيقي)</h2>
+<p style="color:#c3c8d1;font-size:.92rem">ده الاختبار الحقيقي: بيشغل حسابات ثقيلة وبيحجز ذاكرة في متصفحك أنت بس، عشان تشوف جهازك بيستحمل لحد فين. مفيش أي بيانات بتتبعت لأي مكان. مبيشتغلش إلا لما تضغط ابدأ وتأكد التحذير.</p>
+<div class="lv" id="lv" role="group" aria-label="مستوى الشدة"></div>
+<div class="lv" id="du" role="group" aria-label="مدة الاختبار"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button class="rbtn" id="rstart" type="button">ابدأ اختبار التحمل</button><button class="rbtn stop" id="rstop" type="button" disabled>إيقاف فوري</button></div>
+<div class="meter"><div class="t"><span>الحمل على المعالج (عدد الخيوط)</span><b id="mc">0</b></div><div class="bar"><i id="bc"></i></div></div>
+<div class="meter"><div class="t"><span>الذاكرة المحجوزة</span><b id="mm">0 MB</b></div><div class="bar"><i id="bm"></i></div></div>
+<div class="meter"><div class="t"><span>تأخر الواجهة (كل ما زاد، جهازك بيتعب)</span><b id="ml">0 ms</b></div><div class="bar"><i id="bl"></i></div></div>
+<div class="rstats"><div class="stat"><b id="rT">00:00</b><small>الوقت المتبقي</small></div><div class="stat"><b id="rO">0</b><small>مليون عملية</small></div><div class="stat"><b id="rP">0</b><small>أعلى ذاكرة MB</small></div><div class="stat"><b id="rL">0</b><small>أسوأ تأخر ms</small></div></div>
+<p class="res" id="rres" style="color:var(--steel)">جاهز. اختار الشدة والمدة وابدأ.</p></section>
+<dialog id="dlg"><h3><svg class="i"><use href="#i-alert"/></svg>تحذير قبل التشغيل</h3>
+<p>الاختبار هيستهلك المعالج والذاكرة في جهازك فعلا. ممكن الجهاز يسخن أو يبقى بطيء أو التبويب يقفل في المستويات العالية.</p>
+<p>احفظ شغلك في أي تبويبات تانية، ووصل الشاحن لو على لابتوب أو موبايل. تقدر توقف في أي لحظة بزر الإيقاف.</p>
+<div class="row"><button class="rbtn" id="dgo" type="button">فاهم، ابدأ</button><button class="btn" id="dno" type="button">إلغاء</button></div></dialog>
+<div id="stopbar" role="alert"><span>الاختبار شغال</span><button class="rbtn stop" id="rstop2" type="button">إيقاف فوري</button></div>
+<div class="two">
+<section class="panel reveal"><h2><svg class="i"><use href="#i-play"/></svg>اختار سيناريو</h2>
+<div class="scen" id="scen"></div>
+<div class="status"><span class="led" id="led"></span><span id="stx">سليم</span></div>
+<div class="stats"><div class="stat"><b id="sRps">0</b><small>طلب/ث</small></div><div class="stat"><b id="sLat">0</b><small>زمن الاستجابة ms</small></div><div class="stat"><b id="sSrv">1</b><small>سيرفرات شغالة</small></div></div>
+<svg class="chart" id="chart" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="رسم حي لحمل المعالج"><polyline id="line" fill="none" stroke="#ffb020" stroke-width="2" points=""/></svg>
+<div class="flow" id="flow" aria-hidden="true"></div>
+<div class="rack" id="rack"></div></section>
+
+<section class="panel reveal"><h2><svg class="i"><use href="#i-shield"/></svg>الدفاعات</h2>
+<div class="def" id="def"></div>
+<p style="color:var(--steel);font-size:.85rem;margin-top:10px">شغل دفاع واحد أو أكتر وشوف العدادات بتتغير على طول.</p>
+<h2 style="margin-top:16px"><svg class="i"><use href="#i-book"/></svg>سجل الأحداث</h2>
+<div id="log" role="log" aria-live="off"></div></section>
+</div>
+
+<section class="panel calc reveal"><h2><svg class="i"><use href="#i-sliders"/></svg>حاسبة السعة</h2>
+<label><span>عدد الطلبات في الثانية</span><b id="rv">1500</b></label>
+<input type="range" id="rr" min="100" max="8000" step="100" value="1500" aria-label="الطلبات في الثانية">
+<label><span>عدد السيرفرات</span><b id="sv">2</b></label>
+<input type="range" id="sr" min="1" max="8" value="2" aria-label="عدد السيرفرات">
+<p class="res" id="cres"></p>
+<p style="color:var(--steel);font-size:.85rem">افتراض المحاكاة: كل سيرفر بيستحمل حوالي 1000 طلب في الثانية.</p></section>
+
+<section class="panel reveal"><h2><svg class="i"><use href="#i-chart"/></svg>تعلم بسرعة</h2>
+<div class="cards">
+<div class="card"><h3>إيه الفرق بين زحمة وهجوم؟</h3><p>الزحمة الحقيقية جاية من ناس فعلا (عرض أو خبر)، والهجوم طلبات كتير من مصدر واحد أو شبكة أجهزة مصابة هدفها تعطيل الخدمة.</p></div>
+<div class="card"><h3>إزاي تلاحظ إن فيه مشكلة؟</h3><p>زمن الاستجابة بيزيد فجأة، المعالج قرب من 100%، وطلبات كتير جاية من نفس العناوين بنمط متكرر.</p></div>
+<div class="card"><h3>أهم الدفاعات</h3><p>تحديد معدل الطلبات، جدار حماية تطبيقات، كاش، توسيع تلقائي، وخدمة حماية قدام السيرفر بتمتص الإغراق.</p></div>
+<div class="card"><h3>اختبار حمل قانوني</h3><p>اختبر بس سيرفراتك أنت أو بإذن مكتوب. اختبار حمل على موقع غيرك من غير إذن مخالفة قانونية.</p></div>
+<div class="card"><h3>تسريب الذاكرة</h3><p>مش هجوم، لكنه بيبان بنفس الشكل: الذاكرة بتزيد وما بترجعش لحد ما السيرفر يقف. الحل مراقبة وإعادة تشغيل مجدولة وإصلاح الكود.</p></div>
+<div class="card"><h3>المراقبة</h3><p>عدادات وتنبيهات على المعالج والذاكرة وزمن الاستجابة بتكشف المشكلة قبل ما المستخدمين يشتكوا.</p></div>
+</div></section>
+<footer>جزء من <a href="https://alambrator100k.github.io/">بورتفوليو Alambrator</a> - محاكاة تعليمية فقط</footer>
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+function mk(t,a,h){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(h)e.innerHTML=h;return e}
+// gauges
+var G={cpu:'المعالج',ram:'الذاكرة',net:'الشبكة'},gn={};
+Object.keys(G).forEach(function(k){
+ var d=mk('div',{class:'g'},'<svg viewBox="0 0 200 120" role="img" aria-label="'+G[k]+'"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#262a32" stroke-width="14" stroke-linecap="round"/><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#ffb020" stroke-width="14" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" id="arc-'+k+'" style="transition:stroke-dashoffset .5s"/><g class="needle" id="nd-'+k+'"><line x1="100" y1="100" x2="100" y2="34" stroke="#eceef2" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="100" r="7" fill="#eceef2"/></svg><div class="v" id="v-'+k+'">0%</div><div class="l">'+G[k]+'</div>');
+ $('#gauges').appendChild(d)});
+function setG(k,v){v=Math.max(0,Math.min(100,v));$('#nd-'+k).style.transform='rotate('+(v*1.8-90)+'deg)';$('#arc-'+k).style.strokeDashoffset=251-251*v/100;$('#arc-'+k).style.stroke=v>90?'#ff5a4d':v>70?'#ffb020':'#4ade80';$('#v-'+k).textContent=Math.round(v)+'%'}
+// scenarios
+var S=[{id:'n',n:'يوم عادي',l:300,m:0},{id:'s',n:'زحمة مشروعة',l:1800,m:0},{id:'f',n:'هجوم إغراق (محاكى)',l:400,m:6000},{id:'k',n:'تسريب ذاكرة',l:500,m:0,leak:1}];
+var D=[{id:'rl',n:'تحديد المعدل'},{id:'waf',n:'جدار حماية'},{id:'ch',n:'كاش'},{id:'as',n:'توسيع تلقائي'}];
+var sc=S[0],df={rl:0,waf:0,ch:0,as:0},srv=1,cpu=10,ram=20,leakv=20,lat=40,hist=[];
+S.forEach(function(s,i){var b=mk('button',{class:'btn'+(i?'':' on'),type:'button'},s.n);b.onclick=function(){sc=s;leakv=20;document.querySelectorAll('#scen .btn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');log('سيناريو: '+s.n,'w')};$('#scen').appendChild(b)});
+D.forEach(function(s){var b=mk('button',{class:'btn',type:'button','aria-pressed':'false'},'<svg class="i"><use href="#i-shield"/></svg>'+s.n);b.onclick=function(){df[s.id]=df[s.id]?0:1;b.classList.toggle('on',!!df[s.id]);b.setAttribute('aria-pressed',!!df[s.id]);log((df[s.id]?'تفعيل: ':'إيقاف: ')+s.n,'g')};$('#def').appendChild(b)});
+for(var i=0;i<4;i++)$('#rack').appendChild(mk('div',{class:'srv'+(i?'':' up'),id:'sv'+i},'<svg class="i" style="width:18px;height:18px"><use href="#i-server"/></svg><div>سيرفر '+(i+1)+'</div><div class="bar"><i></i></div>'));
+for(var j=0;j<8;j++){var p=mk('span',{class:'pk'+(j%3==0?' m':'')});p.style.animationDelay=(-j*.28)+'s';p.style.top=(4+(j*7)%18)+'px';$('#flow').appendChild(p)}
+function log(t,c){var p=mk('p',{class:c||''});p.textContent=new Date().toLocaleTimeString('en-GB')+'  '+t;var L=$('#log');L.appendChild(p);while(L.children.length>60)L.removeChild(L.firstChild);L.scrollTop=L.scrollHeight}
+log('المختبر جاهز. كل البيانات وهمية.','g');
+var lastState='';
+function tick(){
+ var mal=sc.m*(1-(df.rl?.8:0))*(1-(df.waf?.6:0));
+ var rps=sc.l+mal, cap=1000*srv*(df.ch?1.5:1);
+ if(df.as&&mal+sc.l>cap*.8&&srv<4){srv++;log('توسيع تلقائي: سيرفر جديد ('+srv+')','g')}
+ if(!df.as&&srv>1&&sc.l+mal<cap*.3)srv--;
+ if(df.as&&srv>1&&sc.l+mal<1000*(srv-1)*.5)srv--;
+ var ratio=rps/cap, tc=Math.min(100,ratio*85+Math.random()*4);
+ cpu+=(tc-cpu)*.4;
+ if(sc.leak){leakv=Math.min(100,leakv+1.6)}else leakv+=(20+cpu*.4-leakv)*.2;
+ ram=leakv;
+ var net=Math.min(100,(sc.l+sc.m)/7000*100+Math.random()*3);
+ lat=Math.min(5000,40/(1-Math.min(.985,ratio*.95))+(ram>90?400:0));
+ setG('cpu',cpu);setG('ram',ram);setG('net',net);
+ $('#sRps').textContent=Math.round(rps);$('#sLat').textContent=Math.round(lat);$('#sSrv').textContent=srv;
+ for(var i=0;i<4;i++){var s=$('#sv'+i);s.classList.toggle('up',i<srv);s.querySelector('i').style.transform='scaleX('+Math.max(.05,Math.min(1,i<srv?cpu/100:0))+')'}
+ var st=cpu>95||ram>=100?2:(cpu>70||ram>85||lat>400)?1:0;
+ var names=['سليم','بطيء','متوقف عن الخدمة'];
+ $('#stx').textContent=names[st];$('#led').className='led'+(st==1?' warn':st==2?' bad':'');
+ if(names[st]!==lastState){if(lastState)log('الحالة: '+names[st],st==2?'b':st?'w':'g');lastState=names[st]}
+ hist.push(cpu);if(hist.length>60)hist.shift();
+ $('#line').setAttribute('points',hist.map(function(v,i){return (i*300/59).toFixed(1)+','+(118-v*1.14).toFixed(1)}).join(' '));
+ var m=$('#flow').children;for(var k=0;k<m.length;k++)m[k].style.animationDuration=(sc.m?1.1:2.4)+'s';
+ var cr=Math.round(rps), cc=Math.round(cap);
+}
+var iv=setInterval(tick,500);
+document.addEventListener('visibilitychange',function(){document.body.classList.toggle('paused',document.hidden);if(document.hidden){clearInterval(iv)}else{iv=setInterval(tick,500)}});
+// calculator
+function calc(){var r=+$('#rr').value,s=+$('#sr').value;$('#rv').textContent=r;$('#sv').textContent=s;var u=r/(s*1000),o=$('#cres');
+ o.textContent=u<.7?'السعة كافية (استخدام '+Math.round(u*100)+'%)':u<1?'قريب من الحد، ضيف سيرفر أو كاش (استخدام '+Math.round(u*100)+'%)':'الطلبات أكتر من السعة: هتبقى الخدمة بطيئة أو واقفة (استخدام '+Math.round(u*100)+'%)';
+ o.style.color=u<.7?'#4ade80':u<1?'#ffb020':'#ff5a4d'}
+$('#rr').oninput=calc;$('#sr').oninput=calc;calc();
+// fx toggle
+$('#fxb').onclick=function(){var o=document.body.classList.toggle('nofx');this.setAttribute('aria-pressed',o);this.querySelector('span').textContent=o?'تشغيل التأثيرات':'إيقاف التأثيرات'};
+// reveal
+var els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+})();
+
+// real stress test (runs only in this browser, manual start)
+(function(){
+var LV=[{n:'خفيف',f:.25,mem:256},{n:'متوسط',f:.5,mem:768},{n:'عالي',f:1,mem:1536}],DU=[30,60,120];
+var cores=navigator.hardwareConcurrency||4,lv=0,du=1,run=false,ws=[],chunks=[],tmr,memT,raf,endAt,ops=0,peak=0,worst=0,lastF=0;
+function $2(s){return document.querySelector(s)}
+function mkb(box,arr,get,cb){arr.forEach(function(a,i){var b=document.createElement('button');b.type='button';b.className='btn'+(i==get?' on':'');b.textContent=a.n||(a+' ث');b.onclick=function(){if(run)return;cb(i);[].forEach.call(box.children,function(x,j){x.classList.toggle('on',j==i)})};box.appendChild(b)})}
+mkb($2('#lv'),LV,1,function(i){lv=i});lv=1;mkb($2('#du'),DU,1,function(i){du=i});
+var code='var r=1;self.onmessage=function(){};(function w(){var s=0;for(var i=0;i<3000000;i++){s+=Math.sqrt(i*1.0001)*Math.sin(i)}r+=s;self.postMessage(3);setTimeout(w,0)})()';
+function threads(){return Math.max(1,Math.round(cores*LV[lv].f))}
+function ui(on){$2('#rstart').disabled=on;$2('#rstop').disabled=!on;$2('#stopbar').classList.toggle('show',on)}
+function start(){run=true;ops=0;peak=0;worst=0;chunks=[];ui(true);var n=threads(),url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+ for(var i=0;i<n;i++){var w=new Worker(url);w.onmessage=function(){ops+=3};ws.push(w)}
+ $2('#mc').textContent=n+' / '+cores;$2('#bc').style.transform='scaleX('+Math.min(1,n/cores)+')';
+ endAt=Date.now()+DU[du]*1000;
+ memT=setInterval(function(){var cap=LV[lv].mem;if(chunks.length*32>=cap)return;try{var a=new Float64Array(4*1024*1024);for(var k=0;k<a.length;k+=512)a[k]=k;chunks.push(a)}catch(e){cap=0;LV[lv].mem=chunks.length*32}},250);
+ lastF=performance.now();
+ (function loop(t){if(!run)return;var d=t-lastF;lastF=t;var lag=Math.max(0,d-17);if(lag>worst)worst=lag;
+  var mb=chunks.length*32;if(mb>peak)peak=mb;
+  $2('#mm').textContent=mb+' MB';$2('#bm').style.transform='scaleX('+Math.min(1,mb/LV[lv].mem)+')';
+  $2('#ml').textContent=Math.round(lag)+' ms';$2('#bl').style.transform='scaleX('+Math.min(1,lag/200)+')';
+  var left=Math.max(0,Math.ceil((endAt-Date.now())/1000));$2('#rT').textContent=('0'+Math.floor(left/60)).slice(-2)+':'+('0'+left%60).slice(-2);
+  $2('#rO').textContent=(ops*1).toFixed(0);$2('#rP').textContent=peak;$2('#rL').textContent=Math.round(worst);
+  if(Date.now()>=endAt){stop(true);return}
+  raf=requestAnimationFrame(loop)})(performance.now());
+ $2('#rres').style.color='#ff5a4d';$2('#rres').textContent='الاختبار شغال بمستوى '+LV[lv].n+'. اضغط إيقاف فوري في أي وقت.'}
+function stop(done){if(!run)return;run=false;ws.forEach(function(w){w.terminate()});ws=[];clearInterval(memT);cancelAnimationFrame(raf);chunks=[];ui(false);
+ $2('#bc').style.transform='scaleX(0)';$2('#bm').style.transform='scaleX(0)';$2('#mm').textContent='0 MB';$2('#mc').textContent='0';
+ var g=worst<40?'جهازك استحمل بسهولة':worst<120?'جهازك استحمل مع بطء بسيط':'جهازك تعب بوضوح عند المستوى ده';
+ $2('#rres').style.color='#4ade80';$2('#rres').textContent=(done?'خلص الاختبار. ':'اتوقف يدويا. ')+g+' (أسوأ تأخر '+Math.round(worst)+' ms، أعلى ذاكرة '+peak+' MB، '+ops+' مليون عملية تقريبا).'}
+$2('#rstart').onclick=function(){var d=$2('#dlg');if(d.showModal)d.showModal();else if(confirm('الاختبار هيستهلك المعالج والذاكرة في جهازك. تكمل؟'))start()};
+$2('#dgo').onclick=function(){$2('#dlg').close();start()};$2('#dno').onclick=function(){$2('#dlg').close()};
+$2('#rstop').onclick=function(){stop(false)};$2('#rstop2').onclick=function(){stop(false)};
+window.addEventListener('pagehide',function(){stop(false)});
+})();
+</script>
 </body>
 </html>
